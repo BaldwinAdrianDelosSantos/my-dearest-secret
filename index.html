@@ -242,6 +242,12 @@ body.opened .top,body.opened .hint,body.opened .music,body.opened .footer{opacit
     audio.addEventListener('playing', showPlaying);
     audio.addEventListener('pause', showPaused);
     audio.addEventListener('ended', () => { audio.currentTime = 0; audio.play().catch(() => showFallback()); });
+
+    const stopAudio = () => audio.pause();
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAudio();
+    });
+    window.addEventListener('pagehide', stopAudio);
   }
 
   let fallback = null;
